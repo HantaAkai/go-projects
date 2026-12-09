@@ -4,7 +4,12 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"text/template"
 )
+
+type page struct {
+	Title string
+}
 
 func main() {
 	http.HandleFunc("/", startHandler)
@@ -15,8 +20,20 @@ func main() {
 }
 
 func startHandler(w http.ResponseWriter, r *http.Request) {
-	startPage := "Starting page of the generator"
-	io.WriteString(w, startPage)
+	startPage := page{Title: "QR Code generator"}
+	template, err := template.ParseFiles("homePage.html")
+
+	//Check if load and parse successful
+	if err != nil {
+		http.Error(w, "Error loading/parsing template", http.StatusInternalServerError)
+		return
+	}
+
+	//Check if execute successful
+	if err := template.Execute(w, startPage); err != nil {
+		http.Error(w, "Error executing template", http.StatusInternalServerError)
+		return
+	}
 }
 
 func generatorHandler(w http.ResponseWriter, r *http.Request) {
