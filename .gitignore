@@ -21,7 +21,6 @@ profile.cov
 
 # Dependency directories (remove the comment below to include it)
 # vendor/
-barcode_generator/
 
 # Go workspace file
 go.work
