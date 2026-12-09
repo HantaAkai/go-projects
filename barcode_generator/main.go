@@ -29,14 +29,12 @@ func startHandler(w http.ResponseWriter, r *http.Request) {
 
 	//Check if load and parse successful
 	if err != nil {
-		http.Error(w, "Error loading/parsing template", http.StatusInternalServerError)
-		return
+		throwError(err, "Error loading/parsing template")
 	}
 
 	//Check if execute successful
 	if err := template.Execute(w, startPage); err != nil {
-		http.Error(w, "Error executing template", http.StatusInternalServerError)
-		return
+		throwError(err, "Error executing template")
 	}
 }
 
@@ -46,21 +44,24 @@ func generatorHandler(w http.ResponseWriter, r *http.Request) {
 	//Try encoing
 	qrCode, err := qr.Encode(stringToEncode, qr.L, qr.Auto)
 	if err != nil {
-		log.Println(err)
-		return
+		throwError(err, "Error encoding data to Barcode")
 	}
 
 	// Try scaling
 	qrCode, err = barcode.Scale(qrCode, 256, 256)
 	if err != nil {
-		log.Println(err)
-		return
+		throwError(err, "Error scaling barcode")
 	}
 
 	if err := png.Encode(w, qrCode); err != nil {
-		log.Println(err)
+		throwError(err, "Error encoding png")
 	}
 
 	generatorPage := "Welcome to generator page"
 	io.WriteString(w, generatorPage)
+}
+
+func throwError(er error, message ...string) {
+	log.Println(message)
+	log.Println(er)
 }
