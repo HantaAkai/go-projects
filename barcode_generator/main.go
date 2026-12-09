@@ -1,6 +1,7 @@
 package main
 
 import (
+	"io"
 	"log"
 	"net/http"
 )
@@ -15,10 +16,10 @@ func main() {
 
 func startHandler(w http.ResponseWriter, r *http.Request) {
 	startPage := "Starting page of the generator"
-	w.Write([]byte(startPage))
+	io.WriteString(w, startPage)
 }
 
 func generatorHandler(w http.ResponseWriter, r *http.Request) {
 	generatorPage := "Welcome to generator page"
-	w.Write([]byte(generatorPage))
+	io.WriteString(w, generatorPage)
 }
