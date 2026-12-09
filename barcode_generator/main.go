@@ -1,9 +1,11 @@
 package main
 
 import (
-	"fmt"
+	"log"
+	"net/http"
 )
 
 func main() {
-	fmt.Println("Hello, World!")
+	log.Println("Starting server at port 8000")
+	log.Fatal(http.ListenAndServe(":8000", nil))
 }
